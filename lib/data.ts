@@ -9,9 +9,9 @@ export type ProjectItem = {
   title: string;
   description: string;
   tech: string[];
-  image?: string;
-  /** How wide the project sits in the grid. Projects without an image are always full width. */
-  size?: "large" | "small" | "full";
+  /** Shown at 16:9. Wider images are cropped from the right. */
+  image: string;
+  imageAlt?: string;
   codeUrl?: string;
   demoUrl?: string;
 };
@@ -43,6 +43,8 @@ export type SkillGroup = {
 export type NewsItem = {
   date: string;
   text: string;
+  /** Article about it, shown as a link after the text. */
+  url?: string;
 };
 
 export type HonorItem = {
@@ -111,6 +113,11 @@ export const researchInterests = {
 };
 
 export const news: NewsItem[] = [
+  {
+    date: "Nov 2026",
+    text: "Reached the final of the 2026 Data, AI & Policy APAC Hackathon in Manila with team VINFINX, one of 12 finalists from 162 teams. We built MyWealth, which helps homeowners in Vietnam judge whether to borrow against their home.",
+    url: "https://vinuni.edu.vn/vinuniversity-students-bring-a-financial-initiative-for-vietnamese-families-to-the-final-round-of-the-asia-pacific-hackathon/",
+  },
   {
     date: "Jul 2026",
     text: "Selected as a Top 5 finalist in the Robotics & Physical AI track at Agentic AI Build Week 2026, organized by GenAI Fund.",
@@ -219,9 +226,29 @@ export const selectedWork: SelectedWorkItem[] = [
 
 export const projects: ProjectItem[] = [
   {
+    title: "Neural Data Science",
+    image: "/neural-data-science.png",
+    imageAlt:
+      "Five EEG microstate scalp maps, labelled A to E, shared by rest and the cognitive task",
+    description:
+      "A team course project on how brain activity in Parkinson's disease differs between rest and a cognitive task. I built the shared EEG microstate templates from 139 people, then measured how often each pattern appeared and how long it lasted.",
+    tech: ["MNE-Python", "Pycrostates", "EEG"],
+    codeUrl: "https://github.com/jimmytrn154/AI-based-Neural-Data-Science",
+  },
+  {
+    title: "APIG",
+    image: "/apig.png",
+    imageAlt:
+      "One prompt-injection attack rewritten four ways, with which of five detectors flagged or missed each version",
+    description:
+      "A team course project asking whether prompt-injection detectors generalize to attacks they never saw in training. I built the shared evaluation pipeline and measured how often rewritten attacks slipped through. DistilBERT missed 2% of attacks on a random split, but 65% from its hardest unseen source.",
+    tech: ["scikit-learn", "SciPy", "NLP"],
+    codeUrl:
+      "https://github.com/jimmytrn154/Anti-Prompt-Injection-Generalization",
+  },
+  {
     title: "VinHousing",
     image: "/vinhousing.png",
-    size: "large",
     description:
       "This project builds an Off-Campus Housing Management System that connects Landlords, Students and Admin. An all-in-one solution from browsing to contract signing.",
     tech: ["NodeJS", "MySQL", "TiDB Cloud"],
@@ -230,7 +257,6 @@ export const projects: ProjectItem[] = [
   {
     title: "Naruto Battle Game",
     image: "/naruto.jpg",
-    size: "small",
     description:
       "An interactive computer vision game where players use physical hand signs to battle without controllers. The system utilizes real-time object detection and style transfer to render avatars and cast abilities based on player gestures.",
     tech: ["YOLOv11", "FastAPI", "NextJS"],
@@ -240,7 +266,6 @@ export const projects: ProjectItem[] = [
   {
     title: "FinLove",
     image: "/finlove.png",
-    size: "full",
     description:
       "FinLove is a comprehensive portfolio construction and analysis platform that integrates advanced quantitative finance methodologies with modern machine learning techniques.",
     tech: ["NextJS", "FastAPI", "Arimax"],
@@ -248,6 +273,9 @@ export const projects: ProjectItem[] = [
   },
   {
     title: "KALM4REC",
+    image: "/kalm4rec.png",
+    imageAlt:
+      "Graph linking food keywords such as sushi, ramen and haggis to the restaurants they lead to",
     description:
       "A keyword-driven recommendation visualizer for cold-start users — enter keywords like \"rice\" or \"meat\" and explore graph connections between queries and restaurants.",
     tech: ["LLM", "RAG", "Data Viz"],
@@ -282,6 +310,13 @@ export const skillGroups: SkillGroup[] = [
 
 export const honors: HonorItem[] = [
   {
+    date: "Nov 2026",
+    title: "MyWealth — Finalist, Top 12 of 162 Teams",
+    event: "2026 Data, AI & Policy APAC Hackathon · APRU",
+    description:
+      "Built a tool with team VINFINX that helps homeowners in Vietnam estimate their property's value and judge whether to borrow against it.",
+  },
+  {
     date: "Jul 2026",
     title: "NEURIM — Top 5 Finalist, Robotics & Physical AI Track",
     event: "Agentic AI Build Week 2026 · GenAI Fund",
@@ -296,13 +331,13 @@ export const education: EducationItem[] = [
     degree: "B.S. Data Science",
     school: "College of Engineering and Computer Science, VinUniversity",
     description:
-      "Major GPA: 3.61/4.00. Coursework: Data Mining & Big Data Analytics, Linear Algebra, Data Science Programming, Probability & Statistics.",
+      "Coursework: Data Mining & Big Data Analytics, Linear Algebra, Data Science Programming, Probability & Statistics.",
   },
 ];
 
 export const contact = {
   email: "jimmytrn154@gmail.com",
   linkedin:
-    "https://www.linkedin.com/in/ch%C6%B0%C6%A1ng-tr%E1%BA%A7n-anh-6a02b3286/",
+    "https://www.linkedin.com/in/chuong-tran-6a02b3286/",
   github: "https://github.com/jimmytrn154",
 };

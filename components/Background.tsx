@@ -81,7 +81,17 @@ export default function Background() {
             {news.map((item) => (
               <li key={item.date + item.text} className="news">
                 <span className="muted">{item.date}</span>
-                <span>{item.text}</span>
+                <span>
+                  {item.text}
+                  {item.url && (
+                    <>
+                      {" "}
+                      <a href={item.url} target="_blank" rel="noreferrer">
+                        Read the article
+                      </a>
+                    </>
+                  )}
+                </span>
               </li>
             ))}
           </ul>

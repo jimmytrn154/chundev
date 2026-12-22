@@ -36,7 +36,8 @@ a {
   text-underline-offset: 4px;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
@@ -276,42 +277,96 @@ ul {
 }
 
 /* --- PROJECTS --- */
-.projects {
+.carousel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(32px, 5vw, 72px);
+}
+
+.carousel-head .section-title {
+  margin-bottom: 0;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-controls p {
+  margin-right: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.carousel-controls button {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(40px, 5vw, 72px) clamp(20px, 2.4vw, 36px);
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ink);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
 }
 
-.project-large {
-  grid-column: span 7;
+.carousel-controls button:active {
+  background: var(--ink);
+  color: var(--ivory);
 }
 
-.project-small {
-  grid-column: span 5;
+@media (hover: hover) {
+  .carousel-controls button:hover {
+    background: var(--ink);
+    color: var(--ivory);
+  }
 }
 
-.project-full {
-  grid-column: span 12;
+/* Bleeds to both page edges, so the neighbouring cards show it carries on */
+.carousel-track,
+.carousel-set {
+  --card: clamp(420px, 38vw, 660px);
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+
+.carousel-track {
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-set {
+  flex: none;
+}
+
+.project {
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: start;
 }
 
 .project-image {
   position: relative;
-  height: clamp(240px, 31vw, 470px);
   margin-bottom: 18px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-}
-
-.project-full .project-image {
-  height: auto;
-  aspect-ratio: 3 / 1;
 }
 
 .project-image img {
   object-fit: cover;
-}
-
-.project-text {
-  max-width: 38em;
+  object-position: left;
 }
 
 .project h3,
@@ -430,19 +485,9 @@ ul {
     gap: 14px;
   }
 
-  .project-large,
-  .project-small {
-    grid-column: span 12;
-  }
-
-  .project-image,
-  .project-full .project-image {
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-
-  .project-full .project-image img {
-    object-position: left;
+  .carousel-track,
+  .carousel-set {
+    --card: min(84vw, 480px);
   }
 
   .background-intro,
@@ -462,7 +507,8 @@ ul {
   }
 
   .work,
-  .work .muted {
+  .work .muted,
+  .carousel-controls button {
     transition: none;
   }
 }

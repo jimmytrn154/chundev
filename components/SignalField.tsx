@@ -16,14 +16,30 @@ export default function SignalField({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    return startSignalField(canvas, {
-      photo,
-      name,
-      // CSS uses this to swap the canvas for a plain photo.
-      onUnavailable: () => {
-        document.documentElement.dataset.field = "off";
-      },
-    });
+    const page = document.documentElement.dataset;
+    const start = () => {
+      delete page.field;
+      return startSignalField(canvas, {
+        photo,
+        name,
+        // CSS uses this to swap the canvas for a plain photo.
+        onUnavailable: () => {
+          page.field = "off";
+        },
+      });
+    };
+
+    let stop = start();
+    // Browsers can drop the graphics context, e.g. after sleep, and give it back later.
+    const restart = () => {
+      stop();
+      stop = start();
+    };
+    canvas.addEventListener("webglcontextrestored", restart);
+    return () => {
+      canvas.removeEventListener("webglcontextrestored", restart);
+      stop();
+    };
   }, [photo, name]);
 
   return <canvas ref={canvasRef} className="field" aria-hidden="true" />;

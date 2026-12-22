@@ -438,6 +438,7 @@ export function startSignalField(
   let frame = 0;
 
   const dispose = () => {
+    if (signal.aborted) return;
     stop.abort();
     cancelAnimationFrame(frame);
     buffers.forEach((buffer) => gl.deleteBuffer(buffer));
@@ -449,7 +450,15 @@ export function startSignalField(
     dispose();
     onUnavailable();
   };
-  canvas.addEventListener("webglcontextlost", () => giveUp(), { signal });
+  canvas.addEventListener(
+    "webglcontextlost",
+    (event) => {
+      // Asks the browser to send `webglcontextrestored` when it can.
+      event.preventDefault();
+      giveUp();
+    },
+    { signal },
+  );
 
   const run = async () => {
     const fontFamily = getComputedStyle(document.body).fontFamily;

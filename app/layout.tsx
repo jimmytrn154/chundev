@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-sans",
+const archivo = Archivo({
+  subsets: ["latin", "vietnamese"],
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -26,9 +18,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${sourceSerif.variable} ${inter.variable}`}>
-        {children}
-      </body>
+      <body className={archivo.className}>{children}</body>
     </html>
   );
 }

@@ -1,29 +1,26 @@
-import Sidebar from "@/components/Sidebar";
-import About from "@/components/About";
-import ResearchInterests from "@/components/ResearchInterests";
-import News from "@/components/News";
-import Experience from "@/components/Experience";
+import Background from "@/components/Background";
+import Contact from "@/components/Contact";
+import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Honors from "@/components/Honors";
-import Education from "@/components/Education";
-import Footer from "@/components/Footer";
+import SelectedWork from "@/components/SelectedWork";
+import SignalField from "@/components/SignalField";
+import Story from "@/components/Story";
+import { profile } from "@/lib/data";
 
 export default function Home() {
   return (
-    <div className="page">
-      <Sidebar />
+    <>
+      <SignalField photo={profile.photo} name="Chương" />
+      <Hero />
       <main>
-        <About />
-        <ResearchInterests />
-        <News />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Honors />
-        <Education />
-        <Footer />
+        <Story />
+        <div className="paper gutter">
+          <SelectedWork />
+          <Projects />
+          <Background />
+        </div>
       </main>
-    </div>
+      <Contact />
+    </>
   );
 }

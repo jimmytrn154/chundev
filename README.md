@@ -48,10 +48,10 @@ I'm a Data Science student at VinUniversity with a strong interest in the inters
 ## 🎨 Built With
 
 * **[Next.js](https://nextjs.org/)** (App Router) + **TypeScript** + **React**
-* Hand-authored CSS (glassmorphism, gradients, scroll-reveal animations, canvas particle background) — no CSS framework
-* **[next/font](https://nextjs.org/docs/app/building-your-application/optimizing/fonts)** for self-hosted [Outfit](https://fonts.google.com/specimen/Outfit) and [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk)
+* A WebGL particle field written from scratch in [`lib/signal-field.ts`](lib/signal-field.ts): a portrait that morphs into a scan, text, brain signals and a fusion knot on scroll. It respects reduced-motion settings and falls back to a photo when WebGL is unavailable
+* Hand-authored CSS — no CSS framework, no animation library
+* **[next/font](https://nextjs.org/docs/app/building-your-application/optimizing/fonts)** for self-hosted [Archivo](https://fonts.google.com/specimen/Archivo)
 * **[next/image](https://nextjs.org/docs/app/building-your-application/optimizing/images)** for optimized image delivery
-* **Icons**: [Font Awesome](https://fontawesome.com/)
 * Deployed on **[Vercel](https://vercel.com/)**
 
 ## 🧑‍💻 Local Development
@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser. Content lives in [`lib/data.ts`](lib/data.ts) — update experience, projects, skills, honors, and education there.
+Open [http://localhost:3000](http://localhost:3000) to view it in the browser. Content lives in [`lib/data.ts`](lib/data.ts) — update the scroll story, selected work, projects, experience, skills, honors, education, and news there. The portrait is drawn from `public/portrait.jpg` (square, plain grey backdrop works best).
 
 ## 📬 Contact
 Feel free to get in touch or discover more about my work:

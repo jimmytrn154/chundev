@@ -1,0 +1,29 @@
+type Props = { title: string; codeUrl?: string; demoUrl?: string };
+
+export default function WorkLinks({ title, codeUrl, demoUrl }: Props) {
+  if (!codeUrl && !demoUrl) return null;
+  return (
+    <p className="work-links">
+      {codeUrl && (
+        <a
+          href={codeUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`View code for ${title}`}
+        >
+          View code
+        </a>
+      )}
+      {demoUrl && (
+        <a
+          href={demoUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Visit site for ${title}`}
+        >
+          Visit site
+        </a>
+      )}
+    </p>
+  );
+}
